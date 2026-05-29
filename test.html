@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Mazzeh | القائمة الفاخرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #c5a059;
+            --dark-bg: #0a0a0a;
+            --card-bg: #161616;
+            --text-gold: #d4af37;
+            --white: #ffffff;
+            --gray: #999;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--white);
+            font-family: 'Almarai', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* هيدر فخم */
+        .hero-header {
+            height: 300px;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 3px solid var(--primary-gold);
+        }
+
+        .hero-header h1 {
+            font-size: 3rem;
+            color: var(--text-gold);
+            margin: 0;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .category-title {
+            text-align: center;
+            color: var(--text-gold);
+            font-size: 1.8rem;
+            margin: 50px 0 30px;
+            position: relative;
+        }
+
+        .category-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--primary-gold);
+            margin: 10px auto;
+        }
+
+        /* شبكة المنتجات */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .food-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #222;
+            transition: 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-gold);
+        }
+
+        .food-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .food-details {
+            padding: 15px;
+        }
+
+        .food-title {
+            font-size: 1.2rem;
+            color: var(--white);
+            margin: 0 0 8px 0;
+        }
+
+        .food-desc {
+            color: var(--gray);
+            font-size: 0.85rem;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .food-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #333;
+        }
+
+        .price {
+            color: var(--text-gold);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .order-btn {
+            background: var(--primary-gold);
+            color: black;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero-header">
+        <h1>THE ROYAL</h1>
+        <p>تجربة طعام ملكية في قلب المزة</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="category-title">المقبلات الفاخرة</div>
+        <div class="menu-grid">
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">تبولة بالرمان</h3>
+                    <p class="food-desc">بقدونس طازج، برغل، مع حبات الرمان الجبلية</p>
+                    <div class="food-footer"><span class="price">25,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1574071318508-1cdbad80ad50?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">كبة مشوية</h3>
+                    <p class="food-desc">كبة شامية محشوة باللحم والجوز (4 قطع)</p>
+                    <div class="food-footer"><span class="price">45,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1589187151032-573a91317445?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">حمص باللحمة</h3>
+                    <p class="food-desc">حمص كريمي مغطى بشرائح اللحم المقلي والسنوبر</p>
+                    <div class="food-footer"><span class="price">35,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1562607349-599ec556d052?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">بطاطا حرة</h3>
+                    <p class="food-desc">مكعبات بطاطا مقلية مع الكزبرة والثوم والشطة</p>
+                    <div class="food-footer"><span class="price">22,000 ل.س</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-title">الأطباق الرئيسية</div>
+        <div class="menu-grid">
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">ستيك أضلاع الغنم</h3>
+                    <p class="food-desc">ريش غنم مشوية تقدم مع الخضار السوتيه</p>
+                    <div class="food-footer"><span class="price">120,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">مشاوي مشكلة رويال</h3>
+                    <p class="food-desc">كباب، شيش طاووق، ولحم شقف (نصف كيلو)</p>
+                    <div class="food-footer"><span class="price">150,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1512058560366-cd2427bb5871?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">أرز بالمنسف الشامي</h3>
+                    <p class="food-desc">أرز طويل مع لحم الغنم والمكسرات المحمصة</p>
+                    <div class="food-footer"><span class="price">95,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1603360946369-dc9bb0a5810a?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">دجاج مكسيكانو</h3>
+                    <p class="food-desc">شرائح دجاج مع الفليفلة الملونة والفطر</p>
+                    <div class="food-footer"><span class="price">75,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">سلمون مشوي</h3>
+                    <p class="food-desc">قطعة سلمون بصوص الليمون والزبدة</p>
+                    <div class="food-footer"><span class="price">140,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">سلطة سيزر ملكية</h3>
+                    <p class="food-desc">خس روماني، صوص سيزر، دجاج مشوي</p>
+                    <div class="food-footer"><span class="price">48,000 ل.س</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-title">الحلويات والمشروبات</div>
+        <div class="menu-grid">
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1571891810451-f3e390c8411b?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">براونيز الشوكولاتة</h3>
+                    <p class="food-desc">تقدم ساخنة مع آيس كريم فانيلا</p>
+                    <div class="food-footer"><span class="price">38,000 ل.س</span></div>
+                </div>
+            </div>
+            <div class="food-card">
+                <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=400&q=80" class="food-img">
+                <div class="food-details">
+                    <h3 class="food-title">كابتشينو رويال</h3>
+                    <p class="food-desc">قهوة إيطالية فاخرة مع رغوة كثيفة</p>
+                    <div class="food-footer"><span class="price">22,000 ل.س</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="text-align:center; padding: 40px; color: #555;">
+        تطوير وبرمجة: أحمد • 2026
+    </div>
+
+</body>
+</html>
