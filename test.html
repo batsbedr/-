@@ -3,260 +3,701 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Royal Mazzeh | القائمة الفاخرة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>مطعم البيت الدمشقي - المنيو الرسمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary-gold: #c5a059;
-            --dark-bg: #0a0a0a;
-            --card-bg: #161616;
-            --text-gold: #d4af37;
-            --white: #ffffff;
-            --gray: #999;
+            --primary: #4a3319;
+            --secondary: #d4af37;
+            --accent: #b32e2e;
+            --bg: #fdfbf7;
+            --card-bg: #ffffff;
+        }
+
+        /* جعل التنقل سلس للأسفل والأعلى بأنيميشن ناعم */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            background-color: var(--dark-bg);
-            color: var(--white);
-            font-family: 'Almarai', sans-serif;
-            margin: 0;
-            padding: 0;
+            background-color: var(--bg);
+            color: #333;
+            padding-bottom: 120px;
+            transition: direction 0.3s ease;
         }
 
-        /* هيدر فخم */
+        /* زر تغيير اللغة العائم الفاخر */
+        .lang-switch-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: bold;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        body[dir="ltr"] .lang-switch-btn {
+            left: auto;
+            right: 15px;
+        }
+        .lang-switch-btn:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
         .hero-header {
-            height: 300px;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
-                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            border-bottom: 3px solid var(--primary-gold);
-        }
-
-        .hero-header h1 {
-            font-size: 3rem;
-            color: var(--text-gold);
-            margin: 0;
-            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .category-title {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(74, 51, 25, 0.95));
             text-align: center;
-            color: var(--text-gold);
-            font-size: 1.8rem;
-            margin: 50px 0 30px;
+            padding: 60px 20px 40px;
+            color: #fff;
+            border-bottom: 5px solid var(--secondary);
+            border-radius: 0 0 25px 25px;
             position: relative;
         }
 
-        .category-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 2px;
-            background: var(--primary-gold);
-            margin: 10px auto;
+        .hero-header h1 {
+            font-size: 2.3rem;
+            font-weight: 900;
+            color: var(--secondary);
+            margin-bottom: 8px;
         }
 
-        /* شبكة المنتجات */
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
+        .search-filter-container {
+            max-width: 650px;
+            margin: -25px auto 20px;
+            padding: 0 15px;
+            position: relative;
+            z-index: 10;
         }
 
-        .food-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            overflow: hidden;
-            border: 1px solid #222;
-            transition: 0.3s;
-        }
-
-        .food-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary-gold);
-        }
-
-        .food-img {
+        .search-box {
             width: 100%;
-            height: 200px;
-            object-fit: cover;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: none;
+            box-shadow: 0 8px 20px rgba(74, 51, 25, 0.15);
+            font-size: 1rem;
+            outline: none;
+            text-align: center;
         }
 
-        .food-details {
+        .nav-scroller {
+            position: sticky;
+            top: 0;
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(5px);
+            z-index: 99;
+            padding: 12px 10px;
+            border-bottom: 1px solid #ebdcc5;
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .nav-scroller::-webkit-scrollbar { display: none; }
+
+        .nav-item {
+            background-color: #eee4d5;
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item.active {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .menu-container {
+            max-width: 650px;
+            margin: 0 auto;
             padding: 15px;
         }
 
-        .food-title {
-            font-size: 1.2rem;
-            color: var(--white);
-            margin: 0 0 8px 0;
+        .category-sec {
+            margin-top: 30px;
+            scroll-margin-top: 80px; /* لضمان عدم اختفاء العنوان تحت القائمة الثابتة عند الأنيميشن */
         }
 
-        .food-desc {
-            color: var(--gray);
-            font-size: 0.85rem;
-            height: 40px;
+        .sec-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 18px;
+            border-right: 4px solid var(--secondary);
+            padding-right: 10px;
+        }
+        body[dir="ltr"] .sec-title {
+            border-right: none;
+            border-left: 4px solid var(--secondary);
+            padding-right: 0;
+            padding-left: 10px;
+        }
+
+        .food-card {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: 16px;
+            margin-bottom: 18px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #ebdcc5;
+        }
+
+        .food-img-area {
+            width: 120px;
+            min-width: 120px;
+            height: 135px;
+            position: relative;
+            background: #f0e9df;
             overflow: hidden;
         }
 
-        .food-footer {
+        .food-img-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .food-img-area:hover img {
+            transform: scale(1.08);
+        }
+
+        .badge {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--accent);
+            color: white;
+            font-size: 0.65rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+            z-index: 2;
+        }
+        body[dir="ltr"] .badge {
+            right: auto;
+            left: 5px;
+        }
+
+        .food-details {
+            padding: 12px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex-grow: 1;
+        }
+
+        .food-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .food-desc {
+            font-size: 0.8rem;
+            color: #776a5c;
+            margin-top: 4px;
+            line-height: 1.4;
+        }
+
+        .card-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 15px;
-            padding-top: 10px;
-            border-top: 1px dashed #333;
+            margin-top: 10px;
         }
 
-        .price {
-            color: var(--text-gold);
-            font-weight: bold;
+        .price-tag {
+            color: var(--accent);
+            font-weight: 800;
             font-size: 1.1rem;
         }
 
-        .order-btn {
-            background: var(--primary-gold);
-            color: black;
+        .counter-box {
+            display: flex;
+            align-items: center;
+            background: #f5eedc;
+            border-radius: 20px;
+            padding: 2px;
+        }
+
+        .btn-count {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
             border: none;
-            padding: 5px 15px;
-            border-radius: 5px;
+            background: #fff;
+            color: var(--primary);
             font-weight: bold;
             cursor: pointer;
+        }
+
+        .count-num {
+            margin: 0 10px;
+            font-weight: bold;
+            min-width: 15px;
+            text-align: center;
+        }
+
+        .bill-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--primary);
+            color: #fff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+            transform: translateY(110%);
+            transition: transform 0.4s;
+            z-index: 1000;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .bill-bar.show { transform: translateY(0); }
+
+        .order-btn {
+            background: var(--secondary);
+            color: var(--primary);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .image-lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-lightbox.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .image-lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
         }
     </style>
 </head>
 <body>
 
-    <div class="hero-header">
-        <h1>THE ROYAL</h1>
-        <p>تجربة طعام ملكية في قلب المزة</p>
+    <script>
+        const myImages = {
+            shawarmaLahm: "https://i.ibb.co/244JZhr/download-1-1.jpg",
+            shawarmaDajaj:"https://i.ibb.co/GfcBS6q6/download-1.jpg",
+            shish:        "https://i.ibb.co/n8Dqp16P/download-2.jpg",
+            yalangi:      "https://i.ibb.co/q6Y92vg/download-3.jpg",
+            hommos:       "https://i.ibb.co/wNqfn9sR/download-4.jpg",
+            mutabbal:     "https://i.ibb.co/HfQvtvzf/download-5.jpg",
+            kebbeh:       "https://i.ibb.co/VWWkyLHH/download-6.jpg",
+            ayran:        "https://i.ibb.co/VpvNgPnF/download-7.jpg",
+            cola:         "https://i.ibb.co/JWfqjDFp/download-8.jpg",
+            sevenup:      "https://i.ibb.co/MyH2CGVk/download-9-1.jpg",
+            arabiDouble:  "https://i.ibb.co/m5NKCLvD/download-9.jpg",
+            sadrMashawi:  "https://i.ibb.co/TxmJ9t1m/images.jpg",
+            fattoush:     "https://i.ibb.co/chnqsThY/fffff.jpg"
+        };
+    </script>
+
+    <header class="hero-header">
+        <button class="lang-switch-btn" onclick="toggleLanguage()" id="langBtn">English</button>
+        <h1 id="mainTitle">البيت الدمشقي الأصيل</h1>
+        <p id="mainSub">عراقة الطبخ الشامي بتجربة تفاعلية فريدة وصور حيّة طازجة 🌸</p>
+    </header>
+
+    <div class="search-filter-container">
+        <input type="text" id="searchInput" class="search-box" placeholder="🔍 ابحث عن أي صنف أو وجبة بالاسم...">
     </div>
 
-    <div class="container">
-        
-        <div class="category-title">المقبلات الفاخرة</div>
-        <div class="menu-grid">
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">تبولة بالرمان</h3>
-                    <p class="food-desc">بقدونس طازج، برغل، مع حبات الرمان الجبلية</p>
-                    <div class="food-footer"><span class="price">25,000 ل.س</span></div>
-                </div>
-            </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1574071318508-1cdbad80ad50?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">كبة مشوية</h3>
-                    <p class="food-desc">كبة شامية محشوة باللحم والجوز (4 قطع)</p>
-                    <div class="food-footer"><span class="price">45,000 ل.س</span></div>
-                </div>
-            </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1589187151032-573a91317445?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">حمص باللحمة</h3>
-                    <p class="food-desc">حمص كريمي مغطى بشرائح اللحم المقلي والسنوبر</p>
-                    <div class="food-footer"><span class="price">35,000 ل.س</span></div>
-                </div>
-            </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1562607349-599ec556d052?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">بطاطا حرة</h3>
-                    <p class="food-desc">مكعبات بطاطا مقلية مع الكزبرة والثوم والشطة</p>
-                    <div class="food-footer"><span class="price">22,000 ل.س</span></div>
-                </div>
-            </div>
-        </div>
+    <nav class="nav-scroller" id="navCategories">
+        <a href="#mashawi" class="nav-item active" id="cat-mashawi">المشاوي والوجبات 🍢</a>
+        <a href="#muqabilat" class="nav-item" id="cat-muqabilat">المقبلات والمازة 🧆</a>
+        <a href="#mashroobat" class="nav-item" id="cat-mashroobat">المشروبات الباردة 🥤</a>
+    </nav>
 
-        <div class="category-title">الأطباق الرئيسية</div>
-        <div class="menu-grid">
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">ستيك أضلاع الغنم</h3>
-                    <p class="food-desc">ريش غنم مشوية تقدم مع الخضار السوتيه</p>
-                    <div class="food-footer"><span class="price">120,000 ل.س</span></div>
-                </div>
-            </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">مشاوي مشكلة رويال</h3>
-                    <p class="food-desc">كباب، شيش طاووق، ولحم شقف (نصف كيلو)</p>
-                    <div class="food-footer"><span class="price">150,000 ل.س</span></div>
-                </div>
-            </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1512058560366-cd2427bb5871?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">أرز بالمنسف الشامي</h3>
-                    <p class="food-desc">أرز طويل مع لحم الغنم والمكسرات المحمصة</p>
-                    <div class="food-footer"><span class="price">95,000 ل.س</span></div>
-                </div>
-            </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1603360946369-dc9bb0a5810a?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">دجاج مكسيكانو</h3>
-                    <p class="food-desc">شرائح دجاج مع الفليفلة الملونة والفطر</p>
-                    <div class="food-footer"><span class="price">75,000 ل.س</span></div>
-                </div>
-            </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">سلمون مشوي</h3>
-                    <p class="food-desc">قطعة سلمون بصوص الليمون والزبدة</p>
-                    <div class="food-footer"><span class="price">140,000 ل.س</span></div>
-                </div>
-            </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=80" class="food-img">
-                <div class="food-details">
-                    <h3 class="food-title">سلطة سيزر ملكية</h3>
-                    <p class="food-desc">خس روماني، صوص سيزر، دجاج مشوي</p>
-                    <div class="food-footer"><span class="price">48,000 ل.س</span></div>
-                </div>
-            </div>
-        </div>
+    <main class="menu-container">
 
-        <div class="category-title">الحلويات والمشروبات</div>
-        <div class="menu-grid">
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1571891810451-f3e390c8411b?auto=format&fit=crop&w=400&q=80" class="food-img">
+        <section id="mashawi" class="category-sec">
+            <h2 class="sec-title" id="title-mashawi">المشاوي والوجبات الدمشقية 🍢</h2>
+            
+            <div class="food-card" data-name-ar="سدر مشاوي مشكل ملوكي" data-name-en="Royal Mixed Grills Platter">
+                <div class="food-img-area"><span class="badge" id="badge-sadr">العرض الأقوى 🔥</span><img id="img-sadrMashawi" alt="مشاوي مشكلة"></div>
                 <div class="food-details">
-                    <h3 class="food-title">براونيز الشوكولاتة</h3>
-                    <p class="food-desc">تقدم ساخنة مع آيس كريم فانيلا</p>
-                    <div class="food-footer"><span class="price">38,000 ل.س</span></div>
+                    <div><h3 class="food-title" id="t-sadr">سدر مشاوي مشكل ملوكي</h3><p class="food-desc" id="d-sadr">تشكيلة فاخرة من كباب الغنم، الشيش طاووق، والشقف المشوية على الفحم مع البصل والبندورة.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="250000">250,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
                 </div>
             </div>
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?auto=format&fit=crop&w=400&q=80" class="food-img">
+
+            <div class="food-card" data-name-ar="وجبة شاورما عربي دبل" data-name-en="Double Arabic Shawarma Meal">
+                <div class="food-img-area"><span class="badge" id="badge-arabi">الأكثر مبيعاً ⭐</span><img id="img-arabiDouble" alt="شاورما عربي دبل"></div>
                 <div class="food-details">
-                    <h3 class="food-title">كابتشينو رويال</h3>
-                    <p class="food-desc">قهوة إيطالية فاخرة مع رغوة كثيفة</p>
-                    <div class="food-footer"><span class="price">22,000 ل.س</span></div>
+                    <div><h3 class="food-title" id="t-arabi">وجبة شاورما عربي دبل</h3><p class="food-desc" id="d-arabi">رغيفين من الشاورما المحمرة والمقطعة قطع عربية، تقدم مع البطاطا المقلية الكريسبي، كريم الثوم، والمخلل.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="55000">55,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
                 </div>
             </div>
+
+            <div class="food-card" data-name-ar="سندويش شاورما لحم غنم" data-name-en="Lamb Shawarma Sandwich">
+                <div class="food-img-area"><img id="img-shawarmaLahm" alt="شاورما لحم"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-lahm">سندويش شاورما لحم</h3><p class="food-desc" id="d-lahm">لحم غنم بلدي متبل على السيخ مع البيواز، البندورة المشوية، ودبس الرمان الفاخر.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="28000">28,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+
+            <div class="food-card" data-name-ar="سندويش شاورما دجاج" data-name-en="Chicken Shawarma Sandwich">
+                <div class="food-img-area"><img id="img-shawarmaDajaj" alt="شاورما دجاج"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-dajaj">سندويش شاورما دجاج</h3><p class="food-desc" id="d-dajaj">شاورما دجاج بخبز الصاج المقرمش مع كريم الثوم الأصيل والمخلل الفريش.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="22000">22,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+
+            <div class="food-card" data-name-ar="وجبة شيش طاووق على الفحم" data-name-en="Shish Taouk Meal">
+                <div class="food-img-area"><img id="img-shish" alt="شيش طاووق"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-shish">وجبة شيش طاووق</h3><p class="food-desc" id="d-shish">أشياخ صدور الدجاج المتبلة بخلطة الثوم والليمون والزبادي المشوية بعناية.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="45000">45,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="muqabilat" class="category-sec">
+            <h2 class="sec-title" id="title-muqabilat">المقبلات والمازة الفاخرة 🧆</h2>
+
+            <div class="food-card" data-name-ar="صحن فتوش دمشقي بالرمان" data-name-en="Damascene Fattoush Salad">
+                <div class="food-img-area"><span class="badge" id="badge-fattoush">فريش 🥗</span><img id="img-fattoush" alt="فتوش دمشقي"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-fattoush">صحن فتوش دمشقي</h3><p class="food-desc" id="d-fattoush">خضار مشكلة طازجة مع الخبز المحمص المقرمش، السماق البلدي، ودبس الرمان الحامض.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="18000">18,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+            
+            <div class="food-card" data-name-ar="مسبحة حمص شامية بالزيت" data-name-en="Damascene Hummus with Oil">
+                <div class="food-img-area"><img id="img-hommos" alt="حمص شامية"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-hommos">حمص ناعم بالزيت</h3><p class="food-desc" id="d-hommos">حمص بالطحينة محضر على الطريقة الدمشقية العريقة مغطى بزيت الزيتون البكر.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="16000">16,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+
+            <div class="food-card" data-name-ar="صحن متبل باذنجان بالرمان" data-name-en="Mutabbal (Eggplant Dip)">
+                <div class="food-img-area"><img id="img-mutabbal" alt="متبل باذنجان"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-mutabbal">متبل باذنجان مشوي</h3><p class="food-desc" id="d-mutabbal">باذنجان مشوي على الفحم ومهروس مع الطحينة، اللبن، ومزين بحبات الرمان الفاخرة.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="17000">17,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+
+            <div class="food-card" data-name-ar="صحن كبة مقلية مقرمشة" data-name-en="Fried Kebbeh (4 Pieces)">
+                <div class="food-img-area"><img id="img-kebbeh" alt="كبة مقلية"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-kebbeh">كبة مقلية شامية (٤ أقراص)</h3><p class="food-desc" id="d-kebbeh">أقراص الكبة المقرمشة المحشوة باللحم المفروم البلدي والبصل والمكسرات المحمصة.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="32000">32,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+
+            <div class="food-card" data-name-ar="يالنجي ورق عنب بالزيت" data-name-en="Yalangi (Stuffed Grape Leaves)">
+                <div class="food-img-area"><img id="img-yalangi" alt="يالنجي"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-yalangi">يالنجي شامي فاخر</h3><p class="food-desc" id="d-yalangi">ورق عنب محشي بالأرز والبلندورة والبقدونس مطبوخ بزيت الزيتون والليمون الحامض.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="20000">20,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mashroobat" class="category-sec">
+            <h2 class="sec-title" id="title-mashroobat">المشروبات الباردة والمنعشة 🥤</h2>
+            
+            <div class="food-card" data-name-ar="لبن عيران رغوة ملوكي" data-name-en="Damascene Ayran Laban">
+                <div class="food-img-area"><span class="badge" id="badge-ayran">منعش ❄️</span><img id="img-ayran" alt="لبن عيران"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-ayran">لبن عيران دمشقي</h3><p class="food-desc" id="d-ayran">لبن فريش ومبرد مخفوق حتى الحصول على رغوة غنية، الرفيق المثالي للشاورما والمشاوي.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="7000">7,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+
+            <div class="food-card" data-name-ar="كوكا كولا علبة باردة" data-name-en="Coca-Cola Can">
+                <div class="food-img-area"><img id="img-cola" alt="كوكا كولا"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-cola">كوكا كولا (علبة)</h3><p class="food-desc" id="d-cola">مشروب غازي مثلج ومكربن لإضافة انتعاش مثالي لوجبتك.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="9000">9,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+
+            <div class="food-card" data-name-ar="سفن أب علبة باردة" data-name-en="7-Up Can">
+                <div class="food-img-area"><img id="img-sevenup" alt="سفن أب"></div>
+                <div class="food-details">
+                    <div><h3 class="food-title" id="t-sevenup">سفن أب (علبة)</h3><p class="food-desc" id="d-sevenup">مشروب غازي شفاف بنكهة الليمون والليمون الحامض المنعش خفيف ومثالي.</p></div>
+                    <div class="card-footer"><span class="price-tag" data-price="9000">9,000 ل.س</span><div class="counter-box"><button class="btn-count" onclick="changeQty(this, 1)">+</button><span class="count-num">0</span><button class="btn-count" onclick="changeQty(this, -1)">-</button></div></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="billBar" class="bill-bar">
+        <div class="bill-info">
+            <p id="billCountText">لقد اخترت <span id="totalItems">0</span> أصناف</p>
+            <h3><span id="billTotalLabel">المجموع:</span> <span id="totalPrice">0</span> <span id="currencyLabel">ل.س</span></h3>
         </div>
+        <button class="order-btn" id="orderBtn" onclick="handleOrderButton()">اطلب الآن 🍽️</button>
     </div>
 
-    <div style="text-align:center; padding: 40px; color: #555;">
-        تطوير وبرمجة: أحمد • 2026
+    <div id="lightbox" class="image-lightbox" onclick="closeLightbox()">
+        <img id="lightboxImg" src="" alt="عرض الطبق الكبير">
     </div>
 
+    <script>
+        // دالة توزيع الصور التلقائية
+        for (let id in myImages) {
+            let imgElement = document.getElementById('img-' + id);
+            if (imgElement) {
+                imgElement.src = myImages[id];
+            }
+        }
+
+        let currentLang = 'ar';
+        let order = {};
+
+        // كائن يحتوي على ترجمات واجهة المستخدم الثابتة
+        const translations = {
+            ar: {
+                title: "البيت الدمشقي الأصيل",
+                sub: "عراقة الطبخ الشامي بتجربة تفاعلية فريدة وصور حيّة طازجة 🌸",
+                searchPlaceholder: "🔍 ابحث عن أي صنف أو وجبة بالاسم...",
+                cat_mashawi: "المشاوي والوجبات 🍢",
+                cat_muqabilat: "المقبلات والمازة 🧆",
+                cat_mashroobat: "المشروبات الباردة 🥤",
+                sec_mashawi: "المشاوي والوجبات الدمشقية 🍢",
+                sec_muqabilat: "المقبلات والمازة الفاخرة 🧆",
+                sec_mashroobat: "المشروبات الباردة والمنعشة 🥤",
+                currency: "ل.س",
+                totalLabel: "المجموع:",
+                orderBtn: "اطلب الآن 🍽️",
+                alertMsg: "تم استلام طلبك بنجاح! سيتم تحضيره وإرساله فوراً 🍽️",
+                itemsSelected: "لقد اخترت {num} أصناف",
+                badges: { sadr: "العرض الأقوى 🔥", arabi: "الأكثر مبيعاً ⭐", fattoush: "فريش 🥗", ayran: "منعش ❄️" },
+                // تفاصيل الوجبات بالعربي
+                foods: {
+                    sadr: { t: "سدر مشاوي مشكل ملوكي", d: "تشكيلة فاخرة من كباب الغنم، الشيش طاووق، والشقف المشوية على الفحم مع البصل والبندورة." },
+                    arabi: { t: "وجبة شاورما عربي دبل", d: "رغيفين من الشاورما المحمرة والمقطعة قطع عربية، تقدم مع البطاطا المقلية الكريسبي، كريم الثوم، والمخلل." },
+                    lahm: { t: "سندويش شاورما لحم", d: "لحم غنم بلدي متبل على السيخ مع البيواز، البندورة المشوية، ودبس الرمان الفاخر." },
+                    dajaj: { t: "سندويش شاورما دجاج", d: "شاورما دجاج بخبز الصاج المقرمش مع كريم الثوم الأصيل والمخلل الفريش." },
+                    shish: { t: "وجبة شيش طاووق", d: "أشياخ صدور الدجاج المتبلة بخلطة الثوم والليمون والزبادي المشوية بعناية." },
+                    fattoush: { t: "صحن فتوش دمشقي", d: "خضار مشكلة طازجة مع الخبز المحمص المقرمش، السماق البلدي، ودبس الرمان الحامض." },
+                    hommos: { t: "حمص ناعم بالزيت", d: "حمص بالطحينة محضر على الطريقة الدمشقية العريقة مغطى بزيت الزيتون البكر." },
+                    mutabbal: { t: "متبل باذنجان مشوي", d: "باذنجان مشوي على الفحم ومهروس مع الطحينة، اللبن، ومزين بحبات الرمان الفاخرة." },
+                    kebbeh: { t: "كبة مقلية شامية (٤ أقراص)", d: "أقراص الكبة المقرمشة المحشوة باللحم المفروم البلدي والبصل والمكسرات المحمصة." },
+                    yalangi: { t: "يالنجي شامي فاخر", d: "ورق عنب محشي بالأرز والبلندورة والبقدونس مطبوخ بزيت الزيتون والليمون الحامض." },
+                    ayran: { t: "لبن عيران دمشقي", d: "لبن فريش ومبرد مخفوق حتى الحصول على رغوة غنية، الرفيق المثالي للشاورما والمشاوي." },
+                    cola: { t: "كوكا كولا (علبة)", d: "مشروب غازي مثلج ومكربن لإضافة انتعاش مثالي لوجبتك." },
+                    sevenup: { t: "سفن أب (علبة)", d: "مشروب غازي شفاف بنكهة الليمون والليمون الحامض المنعش خفيف ومثالي." }
+                }
+            },
+            en: {
+                title: "Al-Beit Al-Dimashqi",
+                sub: "Authentic Syrian cuisine with an interactive view and fresh lively visuals 🌸",
+                searchPlaceholder: "🔍 Search for any item by name...",
+                cat_mashawi: "Grills & Meals 🍢",
+                cat_muqabilat: "Appetizers 🧆",
+                cat_mashroobat: "Cold Drinks 🥤",
+                sec_mashawi: "Damascene Grills & Meals 🍢",
+                sec_muqabilat: "Premium Appetizers 🧆",
+                sec_mashroobat: "Refreshing Cold Drinks 🥤",
+                currency: "S.P",
+                totalLabel: "Total:",
+                orderBtn: "Order Now 🍽️",
+                alertMsg: "Your order has been received! It will be prepared and sent immediately 🍽️",
+                itemsSelected: "You selected {num} items",
+                badges: { sadr: "Best Offer 🔥", arabi: "Best Seller ⭐", fattoush: "Fresh 🥗", ayran: "Chilled ❄️" },
+                // تفاصيل الوجبات بالإنجليزي
+                foods: {
+                    sadr: { t: "Royal Mixed Grills Platter", d: "A luxurious selection of lamb kebab, shish taouk, and grilled meat chunks over charcoal." },
+                    arabi: { t: "Double Arabic Shawarma Meal", d: "Two toasted shawarma wraps cut into Arabic bites, served with crispy fries, garlic sauce, and pickles." },
+                    lahm: { t: "Lamb Shawarma Sandwich", d: "Local lamb shawarma on the skewer with biwaz salad, grilled tomatoes, and premium pomegranate molasses." },
+                    dajaj: { t: "Chicken Shawarma Sandwich", d: "Chicken shawarma in crispy saj bread with authentic garlic sauce and fresh pickles." },
+                    shish: { t: "Shish Taouk Meal", d: "Skewers of chicken breast marinated in garlic, lemon, and yogurt blend, perfectly grilled." },
+                    fattoush: { t: "Damascene Fattoush Salad", d: "Fresh mixed vegetables with crunchy toasted bread, sumac, and sour pomegranate molasses." },
+                    hommos: { t: "Hummus with Olive Oil", d: "Smooth chickpeas with tahini prepared in traditional Damascene style, topped with virgin olive oil." },
+                    mutabbal: { t: "Grilled Mutabbal Eggplant", d: "Charcoal-grilled eggplant mashed with tahini, yogurt, and garnished with premium pomegranate seeds." },
+                    kebbeh: { t: "Syrian Fried Kebbeh (4 Pcs)", d: "Crispy kebbeh shells stuffed with local minced meat, onions, and roasted nuts." },
+                    yalangi: { t: "Premium Syrian Yalangi", d: "Grape leaves stuffed with rice, tomatoes, and parsley, slowly cooked in olive oil and lemon." },
+                    ayran: { t: "Damascene Ayran Laban", d: "Fresh chilled yogurt drink whisked to a rich foam; the ideal companion for your meal." },
+                    cola: { t: "Coca-Cola (Can)", d: "Ice-cold carbonated soft drink to add perfect refreshment to your meal." },
+                    sevenup: { t: "7-Up (Can)", d: "Clear soft drink with refreshing lemon-lime flavor, light and ideal." }
+                }
+            }
+        };
+
+        // دالة تبديل اللغة التفاعلية بالكامل مع الاتجاه (RTL / LTR)
+        function toggleLanguage() {
+            currentLang = (currentLang === 'ar') ? 'en' : 'ar';
+            
+            // تغيير اتجاه الصفحة
+            document.body.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+            document.getElementById('langBtn').innerText = (currentLang === 'ar') ? 'English' : 'العربية';
+
+            // تحديث النصوص الثابتة والقوائم
+            const data = translations[currentLang];
+            document.getElementById('mainTitle').innerText = data.title;
+            document.getElementById('mainSub').innerText = data.sub;
+            document.getElementById('searchInput').placeholder = data.searchPlaceholder;
+            
+            document.getElementById('cat-mashawi').innerText = data.cat_mashawi;
+            document.getElementById('cat-muqabilat').innerText = data.cat_muqabilat;
+            document.getElementById('cat-mashroobat').innerText = data.cat_mashroobat;
+
+            document.getElementById('title-mashawi').innerText = data.sec_mashawi;
+            document.getElementById('title-muqabilat').innerText = data.sec_muqabilat;
+            document.getElementById('title-mashroobat').innerText = data.sec_mashroobat;
+
+            document.getElementById('billTotalLabel').innerText = data.totalLabel;
+            document.getElementById('currencyLabel').innerText = data.currency;
+            document.getElementById('orderBtn').innerText = data.orderBtn;
+
+            // تحديث شارات الوجبات (Badges)
+            for (let key in data.badges) {
+                let badgeEl = document.getElementById('badge-' + key);
+                if (badgeEl) badgeEl.innerText = data.badges[key];
+            }
+
+            // تحديث نصوص الوجبات الـ 12
+            for (let id in data.foods) {
+                let titleEl = document.getElementById('t-' + id);
+                let descEl = document.getElementById('d-' + id);
+                if (titleEl) titleEl.innerText = data.foods[id].t;
+                if (descEl) descEl.innerText = data.foods[id].d;
+            }
+
+            // إعادة تحديث شريط الفاتورة باللغة الجديدة
+            updateBillBar();
+        }
+
+        function handleOrderButton() {
+            alert(translations[currentLang].alertMsg);
+        }
+
+        // تكبير الصور عند النقر عليها
+        document.querySelectorAll('.food-img-area img').forEach(img => {
+            img.addEventListener('click', function() {
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightboxImg');
+                lightboxImg.src = this.src;
+                lightbox.classList.add('show');
+            });
+        });
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('show');
+        }
+
+        // دالة العداد وتحديث الفاتورة
+        function changeQty(btn, val) {
+            const countSpan = btn.parentElement.querySelector('.count-num');
+            let currentQty = parseInt(countSpan.innerText);
+            currentQty += val;
+            if (currentQty < 0) currentQty = 0;
+            countSpan.innerText = currentQty;
+
+            const card = btn.closest('.food-card');
+            const titleAr = card.getAttribute('data-name-ar');
+            const titleEn = card.getAttribute('data-name-en');
+            const price = parseInt(card.querySelector('.price-tag').getAttribute('data-price'));
+
+            const activeTitle = (currentLang === 'ar') ? titleAr : titleEn;
+
+            if (currentQty > 0) {
+                order[titleAr] = { qty: currentQty, price: price, titleEn: titleEn };
+            } else {
+                delete order[titleAr];
+            }
+            updateBillBar();
+        }
+
+        function updateBillBar() {
+            let totalItems = 0;
+            let totalPrice = 0;
+            for (let key in order) {
+                totalItems += order[key].qty;
+                totalPrice += (order[key].qty * order[key].price);
+            }
+
+            // تحديث نص عدد الأصناف حسب اللغة المختارة
+            let countTemplate = translations[currentLang].itemsSelected;
+            document.getElementById('billCountText').innerHTML = countTemplate.replace('{num}', `<span id="totalItems">${totalItems}</span>`);
+            document.getElementById('totalPrice').innerText = totalPrice.toLocaleString(currentLang === 'ar' ? 'ar-EG' : 'en-US');
+
+            const billBar = document.getElementById('billBar');
+            if (totalItems > 0) {
+                billBar.classList.add('show');
+            } else {
+                billBar.classList.remove('show');
+            }
+        }
+
+        // البحث اللحظي الذكي باللغتين
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const text = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.food-card');
+            cards.forEach(card => {
+                const nameAr = card.getAttribute('data-name-ar').toLowerCase();
+                const nameEn = card.getAttribute('data-name-en').toLowerCase();
+                if (nameAr.includes(text) || nameEn.includes(text)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // تأثير السحب التلقائي وتلوين الأزرار النشطة عند النقر والتحريك
+        const navItems = document.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', function() {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
